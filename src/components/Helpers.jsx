@@ -204,3 +204,34 @@ export const generateChartPoints = (timeFrame) => {
 
   return points;
 };
+
+// Utility function to format currency
+export const formatCurrency = (amount, currency = 'USD') => {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+  }).format(amount);
+};
+
+// Utility function to calculate percentage change
+export const calculatePercentageChange = (current, previous) => {
+  if (previous === 0) return 0;
+  return ((current - previous) / previous) * 100;
+};
+
+// Utility function to get category color
+export const getCategoryColor = (category) => {
+  const colors = {
+    Food: 'bg-orange-100 text-orange-800',
+    Transport: 'bg-blue-100 text-blue-800',
+    Shopping: 'bg-purple-100 text-purple-800',
+    Entertainment: 'bg-pink-100 text-pink-800',
+    Utilities: 'bg-yellow-100 text-yellow-800',
+    Healthcare: 'bg-red-100 text-red-800',
+    Salary: 'bg-green-100 text-green-800',
+    Freelance: 'bg-teal-100 text-teal-800',
+    Savings: 'bg-indigo-100 text-indigo-800',
+    Other: 'bg-gray-100 text-gray-800',
+  };
+  return colors[category] || colors.Other;
+};
